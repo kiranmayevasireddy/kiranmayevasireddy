@@ -78,6 +78,34 @@ send_email_alert(
 )
 ```
 
+## Salesforce (Apex) usage
+
+The `salesforce/apex/EmailAlertService.cls` class provides a basic Apex API and
+an invocable method for Flow.
+
+### Apex usage
+
+```apex
+EmailAlertService.SendRequest request = new EmailAlertService.SendRequest();
+request.toAddresses = new List<String>{ 'ops@example.com' };
+request.subject = 'Order processing failed';
+request.plainBody = 'Order 001234 failed in the integration.';
+
+EmailAlertService.SendResult result = EmailAlertService.sendAlert(request);
+System.debug('Email success? ' + result.success);
+```
+
+### Flow usage
+
+Use the **Send Email Alert** invocable action and provide:
+
+- `subject`
+- `body`
+- `toAddresses` (comma-separated string)
+
+Optional inputs include `htmlBody`, `ccAddresses`, `bccAddresses`,
+`orgWideEmailAddressId`, `useSignature`, `saveAsActivity`, and `replyTo`.
+
 ## Security notes
 
 - Store secrets in a secure secrets manager when possible.
